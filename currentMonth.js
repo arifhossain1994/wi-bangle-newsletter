@@ -2,7 +2,7 @@ const currentMonthHTML = `<section class="newsletter-grid" id="newsletter">
     <!-- Large Article (A1, B1, A2, B2) -->
     <article class="news-item large">
         <div class="article-image">
-            <img src="./Flag_of_Bangladesh.png" alt="Breaking News Story">
+            <img src="./bangla-new-year-1433.png" alt="Breaking News Story">
         </div>
         <div class="article-content">
             <h2>শুভ নববর্ষ</h2>

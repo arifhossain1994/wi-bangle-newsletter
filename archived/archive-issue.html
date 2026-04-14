@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="WI Bangla News - Monthly Archive. Read the archived issues of WI Bangla News covering Bengali community news in Wisconsin.">
+    <meta name="keywords" content="Bengali news, Wisconsin news, WI Bangla, newsletter archive">
+    <meta name="author" content="WI Bangla News">
+    <meta property="og:title" content="WI Bangla News - Archive Issue">
+    <meta property="og:description" content="Read the latest issue of WI Bangla News">
+    <meta property="og:type" content="website">
+    <title>WI Bangla News Archive</title>
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <img src="../logo.png" alt="WI Bangla News" class="logo">
+                <div class="date-container">
+                    <p class="date" id="today-date"></p>
+                    <p class="date bangla-date" id="bangla-date"></p>
+                    <img src="../Flag_of_Bangladesh.png" alt="Bangladesh Flag" class="flag">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="../index.html" class="nav-link">HOME</a></li>
+                <li><a href="../archive.html" class="nav-link active">ARCHIVE</a></li>
+                <li><a href="../contact.html" class="nav-link">CONTACT US</a></li>
+                <li><a href="../aboutUs.html" class="nav-link">ABOUT US</a></li>
+
+            </ul>
+        </div>
+    </nav>
+    <div class="container">
+        <h1 class="issue-title" id="issue-title">Archive Issue</h1>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div id="archive-content"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 WI Bangla News. All rights reserved.</p>
+            <p>Celebrating Bengali Heritage in Wisconsin</p>
+        </div>
+    </footer>
+
+    <!-- Preload month scripts -->
+    <script src="./March2026/march2026.js"></script>
+    <script src="./February2026/February2026.js"></script>
+    <script src="../header-loader.js"></script>
+    <script src="../script.js"></script>
+    <script>
+        // Display archive content based on URL parameter
+        function displayArchiveContent() {
+            // Get month from URL parameter
+            const urlParams = new URLSearchParams(window.location.search);
+            const month = urlParams.get('month');
+
+            const monthMap = {
+                'march2026': { variable: 'march2026HTML', displayName: 'March 2026' },
+                'february2026': { variable: 'february2026HTML', displayName: 'February 2026' }
+            };
+
+            if (!month) {
+                document.getElementById("archive-content").innerHTML = '<p>Please select a month from the archive page.</p>';
+                return;
+            }
+
+            if (!monthMap[month]) {
+                document.getElementById("archive-content").innerHTML = '<p>Invalid month selected. Available: march2026, february2026</p>';
+                return;
+            }
+
+            const config = monthMap[month];
+
+            // Check if variable exists, with retry logic
+            if (window[config.variable]) {
+                // Update page title and heading
+                document.title = config.displayName + " - WI Bangla News Archive";
+                document.getElementById("issue-title").textContent = `Archive of ${config.displayName}`;
+                // Display content
+                document.getElementById("archive-content").innerHTML = window[config.variable];
+            } else {
+                // Retry after short delay if variable not found yet
+                setTimeout(displayArchiveContent, 500);
+            }
+        }
+
+        // Run when all scripts are loaded
+        window.addEventListener('load', displayArchiveContent);
+    </script>
+</body>
+
+</html>
